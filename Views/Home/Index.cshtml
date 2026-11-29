@@ -308,7 +308,7 @@ else
             {
                 <div class="detail-radical">
                     <div class="detail-ideogram-medium font me-4">@(item.Ideogram)</div>
-                    <div class="detail-ideogram-medium me-4"><strong>@(item.Unicode)</strong></div>
+                    <div class="detail-ideogram-medium me-4 cursor-pointer" x-on:click="getHistory($el.textContent)"><strong>@(item.Unicode)</strong></div>
                     <div class="detail-ideogram-medium">@(item.TranslatedReading)</div>
                 </div>
             }
@@ -322,7 +322,7 @@ else
             {
                 <div class="detail-radical">
                     <div class="detail-ideogram-medium font me-4">@(item.Ideogram)</div>
-                    <div class="detail-ideogram-medium me-4"><strong>@(item.Unicode)</strong></div>
+                    <div class="detail-ideogram-medium me-4 cursor-pointer" x-on:click="getHistory($el.textContent)"><strong>@(item.Unicode)</strong></div>
                     <div class="detail-ideogram-medium me-4">@(item.TranslatedReading)</div>
                     @switch (item.VariantType)
                     {

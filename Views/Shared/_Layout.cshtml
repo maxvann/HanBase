@@ -12,17 +12,20 @@
     <script defer src="~/lib/alpine/dist/cdn.min.js"></script>
 </head>
 <body x-data="{
-        showExport: $persist(true).using(sessionStorage),
+        pageJump: $persist(1).using(localStorage),
+        path: $persist('').using(sessionStorage),
+        searchHistory: {},
+        searchIdeograms: $persist('').using(sessionStorage),
         showDetailsSlider: $persist(false).using(sessionStorage),
+        showExport: $persist(true).using(sessionStorage),
         showHistorySlider: $persist(false).using(sessionStorage),
         showRadicalsSlider: $persist(false).using(sessionStorage),
-        showSealIdeogram: $persist(false).using(sessionStorage),
         showScriptIdeogram: $persist(false).using(sessionStorage),
+        showSealIdeogram: $persist(false).using(sessionStorage),
         strokeCount: $persist(0).using(sessionStorage),
-        pageJump: $persist(1).using(sessionStorage),
+        transform: $persist('').using(sessionStorage),
         async setStrokes() { await fetch(`/Home/Strokes?strokes=${this.strokeCount}`) },
         async setJump() { await fetch(`/Home/JumpPage?page=${this.pageJump}`) },
-        path: null,
         async exportPage() {
             this.showExport = false;
             const newWin = window.open('', '_blank');
@@ -34,13 +37,10 @@
                 newWin.location.href = '/docs/' + this.path;
             }
         },
-        transform: $persist('').using(sessionStorage),
         async transformText() {
             const response = await fetch(`/Home/TransformText?text=${this.transform}`);
             this.transform = await response.text();
         },
-        searchIdeograms: $persist('').using(sessionStorage),
-        searchHistory: [],
         setHistory() {
             if (this.$refs.historyData === undefined || this.$refs.historyData === null ||
                 this.$refs.historyData.textContent === undefined || this.$refs.historyData.textContent === null) {
