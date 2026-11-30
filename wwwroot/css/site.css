@@ -89,6 +89,23 @@ table {
     width: 3rem;
 }
 
+.background-search {
+    position: relative;
+}
+
+.background-temple {
+    background-color: var(--cream);
+    background-image: url('/img/ming_temple.png');
+    background-position: left bottom;
+    background-repeat: no-repeat;
+    background-blend-mode: multiply;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+}
+
 .banknote {
     width: 25rem;
 }
