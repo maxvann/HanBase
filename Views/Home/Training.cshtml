@@ -23,6 +23,7 @@
         </form>
     </div>
     <div class="col-3 text-end">
+        <a :class="magnifyIdeogram ? 'button-fill' : 'button-hollow'" x-on:click="magnifyIdeogram = !magnifyIdeogram">Magnify</a>
         <a class="button-fill" x-on:click="showDetailsSlider = !showDetailsSlider">Details</a>
     </div>
 </div>
@@ -126,7 +127,7 @@
                asp-route-position="@(characterNumber)"
                method="get"
                x-on:click="showDetailsSlider = !showDetailsSlider">
-                <div class="radical-container radical">
+                <div :class="[ 'radical-container radical', magnifyIdeogram ? 'radical-magnifier' : '' ]">
                     <div class="radical-small">@(characterNumber++)</div>
                     <div>@unicode.ToUnicode()</div>
                 </div>

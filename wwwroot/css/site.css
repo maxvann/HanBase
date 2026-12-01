@@ -640,12 +640,21 @@ table {
 
 .radical-container {
     align-items: center;
+    background-color: var(--cream);
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
     justify-content: space-between;
     width: 5rem;
 }
+
+.radical-magnifier {
+    transition: transform 0.3s ease;
+}
+
+    .radical-magnifier:hover {
+        transform: scale(2);
+    }
 
 .radical-small {
     font-size: 1rem;

@@ -12,6 +12,7 @@
     <script defer src="~/lib/alpine/dist/cdn.min.js"></script>
 </head>
 <body x-data="{
+        magnifyIdeogram: $persist(false).using(sessionStorage),
         pageJump: $persist(1).using(localStorage),
         path: $persist('').using(sessionStorage),
         searchHistory: {},
